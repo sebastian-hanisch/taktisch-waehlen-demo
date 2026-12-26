@@ -192,9 +192,13 @@ $f(R', R_{-v})$ in $R_v$ besser liegt als $f(R_v, R_{-v})$. Der **Gewinn** ist d
 **Mehrheitswahl und Gleichstand (Satz).** Gibt ein Wähler statt seines ersten Platzes $t$ den Kandidaten $y$ an, ändern sich genau zwei Erststimmenzahlen um je eins. Ein neuer Sieger $y$ setzt $P(y) + 1 \ge P(W)$ voraus, der alte Sieger $W$ hatte aber $P(W) \ge P(y)$ (und $W \ne t$, sonst gäbe es nichts zu gewinnen):
 also ist $P(W) \in \{P(y), P(y) + 1\}$, und in beiden Fällen herrscht vorher oder nachher ein **Gleichstand** zwischen $W$ und $y$. Kein anderer Kandidat kann gewinnen, ohne dass er schon vorher hätte gewinnen müssen. **Die Mehrheitswahl lässt sich von einem einzelnen Wähler nur über einen Gleichstand überlisten.**
 
-**Satz von Gibbard und Satterthwaite** (aus dem Gedächtnis; laut Trefferliste einer Websuche: bei mindestens drei möglichen Siegern und unbeschränkten Präferenzen ist jede Regel, die nicht diktatorisch ist, manipulierbar). Die Diktatur ist die Gegenprobe: der Diktator erhält seinen ersten Platz, alle anderen ändern nichts.
+**Borda, drei Kandidaten (Satz).** Der Manipulator reiht den neuen Sieger $X$ über den ehrlichen Sieger $W$, auf seinem wahren Zettel ist $p(X) - p(W) \ge 1$. Ohne Gleichstand liegt $W$ vorher mindestens einen Punkt vor $X$ und $X$ nachher mindestens einen Punkt vor $W$; der falsche Zettel $q$ müsste $q(X) - q(W)$ also um mindestens 2 über $p(X) - p(W)$ heben. Bei drei Kandidaten ist $q(X) - q(W) \le 2$, der Zuwachs höchstens 1. **Ohne Gleichstand geht es nicht.**
 
-**Literatur** (aus dem Gedächtnis, nicht im Original geprüft): Gibbard (1973), Satterthwaite (1975); Bartholdi, Tovey, Trick (1989) zum Rechenaufwand; Conitzer und Walsh, „Barriers to Manipulation in Voting“, in: *Handbook of Computational Social Choice*, Cambridge University Press 2016.
+**Copeland, drei oder vier Kandidaten, ungerade Wählerzahl (Satz).** Ohne paarweise Gleichstände ist ein Sieger ohne Gleichstand an der Spitze nur, wer jeden anderen paarweise schlägt (die möglichen Siegzahlen sind (2, 1, 0) und (1, 1, 1) bzw. (3, 2, 1, 0), (3, 1, 1, 1), (2, 2, 2, 0), (2, 2, 1, 1)). Der wahre Zettel des Manipulators stimmt im Vergleich $X$ gegen $W$ schon für $X$; kein anderer Zettel hilft $X$ dort mehr, $W$ schlägt $X$ weiterhin. **Ohne Gleichstand geht es nicht.**
+
+**Satz von Gibbard und Satterthwaite** (nach Conitzer und Walsh, Theorem 6.2): Eine Regel mit genau einem Sieger bei mindestens drei Kandidaten und unbeschränkten Präferenzen ist diktatorisch, oder ein Kandidat kann nie gewinnen, oder sie ist manipulierbar. Die Diktatur ist die Gegenprobe: der Diktator erhält seinen ersten Platz, alle anderen ändern nichts.
+
+**Literatur.** Gelesen: V. Conitzer und T. Walsh, „Barriers to Manipulation in Voting“, Kap. 6 in *Handbook of Computational Social Choice*, Cambridge University Press 2016 ([frei auf der Seite von T. Walsh](https://cgi.cse.unsw.edu.au/~tw/cwcomsoc2016.pdf)). Danach zitiert, nicht selbst gelesen: Gibbard (1973), Satterthwaite (1975); Bartholdi, Tovey, Trick (1989) und Bartholdi, Orlin (1991) zum Rechenaufwand.
         """
     )
 

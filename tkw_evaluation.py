@@ -103,10 +103,10 @@ def verdict_state(a: Analysis) -> tuple[str, str]:
     r = a.selected
     name = short_rule(s.rule)
     if s.m == 2:
-        return "success", f"Bei zwei Kandidaten entscheidet die Mehrheit, und keine Regel lässt sich überlisten: kein Wähler kann das Ergebnis allein verbessern (0 von {s.n})."
+        return "success", f"Bei zwei Kandidaten entscheidet die Mehrheit, und keine der fünf Regeln dieser Demo lässt sich überlisten: kein Wähler kann das Ergebnis allein verbessern (0 von {s.n})."
     if s.rule == "dictator":
         return "success", (f"Bei der Diktatur kann kein Wähler etwas gewinnen (0 von {s.n}): der Diktator bekommt ohnehin seinen ersten Platz, alle anderen ändern nichts. "
-                           "Bei mindestens drei möglichen Siegern ist das die einzige Art von Regel, die nicht manipulierbar ist, um den Preis, dass nur eine Stimme zählt.")
+                           "Bei mindestens drei Kandidaten, die alle gewinnen können, ist das die einzige Art von Regel, die nicht manipulierbar ist, um den Preis, dass nur eine Stimme zählt.")
     if r.voters == 0:
         return "info", f"In diesem Profil kann bei {name} kein Wähler allein ein besseres Ergebnis erzwingen (0 von {s.n}). In anderen Profilen kann das sehr wohl gehen: die Messreihen unten zählen es."
     text = (f"Bei {name} können {r.voters} von {s.n} Wählern ({pct(r.voters / s.n)}) das Ergebnis allein zu ihren Gunsten drehen. "

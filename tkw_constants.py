@@ -15,7 +15,7 @@ RULES = {
 }
 DEFAULT_RULE = "plurality"
 
-M_MIN, M_MAX, DEFAULT_M = 2, 5, 3             # bei zwei Kandidaten kann keine Regel manipuliert werden: der kleinste Fall gehört dazu
+M_MIN, M_MAX, DEFAULT_M = 2, 5, 3             # bei zwei Kandidaten kann keine der fünf Regeln manipuliert werden: der kleinste Fall gehört dazu
 N_MIN, N_MAX, DEFAULT_N = 3, 101, 11          # Schritt 2: immer eine ungerade Zahl von Wählern
 SEED_MAX, DEFAULT_SEED = 999999, 36
 
@@ -49,5 +49,5 @@ PRESET_HELP = {
     "Sofortstichwahl: hier unüberlistbar": "3 Kandidaten, 21 Wähler, Sofortstichwahl: in diesem Profil kann kein Wähler allein etwas erreichen. Das ist typisch, aber nicht immer so: in 14,7 % der Zufallsprofile geht es doch (Messreihe unten).",
     "Zwei Lager: taktisches Wählen": "4 Kandidaten, zwei gegenläufige Lager, Copeland: einzelne Wähler können knappe Paarmehrheiten kippen, indem sie einen Rivalen nach hinten setzen. Ausgesuchtes Beispiel, in dem das 6 von 21 Wählern gelingt.",
     "Einspitzig: Copeland fast sicher": "4 Kandidaten auf einer Achse, 21 Wähler, Copeland: bei einspitzigen Profilen gewinnt der Kandidat beim mittleren Wähler, und kaum ein einzelner Wähler kann daran etwas ändern (0,7 % der Profile in der Messreihe unten). Hier kann es niemand.",
-    "Diktatur: nichts zu gewinnen": "13 Wähler, 3 Kandidaten, der erste Wähler entscheidet allein. Niemand kann das Ergebnis zu seinen Gunsten drehen: der Diktator bekommt seinen ersten Platz, die anderen ändern nichts. Nach dem Satz von Gibbard und Satterthwaite ist eine Diktatur bei mindestens drei möglichen Siegern und unbeschränkten Präferenzen die einzige Art von Regel, die nicht manipulierbar ist (aus dem Gedächtnis).",
+    "Diktatur: nichts zu gewinnen": "13 Wähler, 3 Kandidaten, der erste Wähler entscheidet allein. Niemand kann das Ergebnis zu seinen Gunsten drehen: der Diktator bekommt seinen ersten Platz, die anderen ändern nichts. Nach dem Satz von Gibbard und Satterthwaite ist bei mindestens drei Kandidaten und unbeschränkten Präferenzen unter den Regeln, bei denen jeder Kandidat gewinnen kann, nur die Diktatur nicht manipulierbar (Conitzer und Walsh, Theorem 6.2).",
 }

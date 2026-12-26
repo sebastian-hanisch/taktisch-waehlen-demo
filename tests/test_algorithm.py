@@ -1,5 +1,7 @@
 """Kern von Hand: jede Einheit an den Mini-Profilen aus conftest.py, mit der Rechnung im Kommentar."""
 
+import itertools
+
 import numpy as np
 import pytest
 
@@ -130,3 +132,15 @@ def test_borda_manipulation_where_the_only_working_ballot_shares_no_position_wit
     assert (s.voters, s.voters_free) == (1, 1) and s.best.honest == 2 and s.best.result == 1 and s.best.gain == 1
     assert s.best.ranking == (0, 1, 2, 3) and s.best.ballot == (1, 0, 3, 2) and all(a != b for a, b in zip(s.best.ranking, s.best.ballot))
     assert A.manipulators_voter_level("borda", p, tb) == 1
+
+
+def test_borda_and_copeland_theorems_over_all_small_profiles(tb_id):
+    """Sätze aus README und App: Borda mit drei und Copeland mit drei oder vier Kandidaten (ungerade Wählerzahl) lassen sich nie ohne Gleichstand überlisten.
+    Geprüft über ALLE Zählvektoren kleiner Profile (drei Kandidaten: 3, 5, 7 Wähler; vier Kandidaten: 3 Wähler)."""
+    for m, voters, rules in ((3, (3, 5, 7), ("borda", "copeland")), (4, (3,), ("copeland",))):
+        k = len(A.all_rankings(m))
+        for n in voters:
+            for combo in itertools.combinations_with_replacement(range(k), n):
+                c = np.bincount(np.array(combo), minlength=k)
+                for rule in rules:
+                    assert A.manipulation_counts(rule, c, m, np.arange(m)).voters_free == 0, (rule, m, combo)

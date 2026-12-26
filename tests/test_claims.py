@@ -98,3 +98,16 @@ def test_the_smallest_examples():
     free = ev.smallest_examples(tie_free=True)
     assert [r["Wähler"] for r in free] == ["–", "–", "–", 5]
     assert A.COUNT_RULES == ("plurality", "borda", "copeland", "irv")
+
+
+def test_shares_fall_from_eleven_voters_except_for_the_sofortstichwahl(rules):
+    for rule in ("plurality", "borda", "copeland"):
+        for m in C.SERIES_MS:
+            assert rules[(rule, m, 11)]["profiles"] > rules[(rule, m, 21)]["profiles"] > rules[(rule, m, 51)]["profiles"], (rule, m)
+    assert rules[("irv", 3, 21)]["profiles"] > rules[("irv", 3, 11)]["profiles"]          # 12,0 auf 14,7 %: kein durchgehendes Sinken
+
+
+def test_copeland_with_five_candidates_has_manipulations_without_a_tie():
+    shares = {r["n"]: r["profiles_free"] for r in ev.series_rules(ms=(5,)) if r["rule"] == "copeland"}
+    for n, expected in ((5, 0.08), (11, 0.06), (21, 0.06), (51, 0.02)):
+        assert 0 < shares[n] and shares[n] == pytest.approx(expected, abs=0.05), n

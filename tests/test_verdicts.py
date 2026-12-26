@@ -51,7 +51,7 @@ def test_verdict_with_a_manipulation_that_works_without_a_tie(tb_id):
 
 def test_verdict_for_two_candidates_and_for_the_dictator(seven, tb_id):
     kind, text = ev.verdict_state(make([[0, 1], [1, 0], [0, 1]], np.array([0, 1])))
-    assert kind == "success" and text == "Bei zwei Kandidaten entscheidet die Mehrheit, und keine Regel lässt sich überlisten: kein Wähler kann das Ergebnis allein verbessern (0 von 3)."
+    assert kind == "success" and text == "Bei zwei Kandidaten entscheidet die Mehrheit, und keine der fünf Regeln dieser Demo lässt sich überlisten: kein Wähler kann das Ergebnis allein verbessern (0 von 3)."
     kind, text = ev.verdict_state(make(seven, tb_id, "dictator"))
     assert kind == "success" and text.startswith("Bei der Diktatur kann kein Wähler etwas gewinnen (0 von 7)") and "einzige Art von Regel" in text
 
