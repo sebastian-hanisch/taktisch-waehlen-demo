@@ -63,6 +63,19 @@ Weiter unten: der Abschnitt **🔬 Messreihen**, **🚧 Wo die Annahmen enden** 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/taktisch-abstimmen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Bei einer Wahl gibt jeder eine Rangfolge ab, also die Kandidaten vom liebsten bis zum unliebsten, und eine **Regel** macht daraus einen Sieger. Manchmal fährt eine Person besser, wenn sie eine andere Rangfolge angibt als ihre eigene. Das heißt **taktisches Wählen**.
+
+Die Demo prüft für jede einzelne Person, ob ihr das allein gelingt, bei vier üblichen Regeln und bei einer Diktatur als Gegenprobe. Sie zeigt auch, ob es ganz ohne Gleichstand gelingt, also ohne dass das Los mitspielt. Angenommen wird, dass die Person alle anderen Stimmen kennt. Die Rangfolgen sind erzeugt, nicht aus echten Wahlen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/taktisch-abstimmen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So prüft die Demo, ob jemand überlisten kann", expanded=True):
     st.markdown(
         """
@@ -182,6 +195,28 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/taktisch-abstimmen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind die wahren Rangfolgen aller Wähler und eine Regel $f$ mit festem Los für Gleichstände. Gesucht ist, ob ein einzelner Wähler $v$ eine Rangfolge $R'$ angeben kann, mit der ein Kandidat gewinnt, den er wirklich höher reiht als den ehrlichen Sieger.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$, $m$ | Zahl der Wähler und der Kandidaten |
+| $v$ | ein Wähler |
+| $R_v$ | wahre Rangfolge von Wähler $v$ |
+| $R'$ | eine angegebene, möglicherweise falsche Rangfolge |
+| $R_{-v}$ | die Rangfolgen aller anderen Wähler |
+| $f$ | die Wahlregel, liefert genau einen Sieger |
+| $i$, $j$ | zwei der $m!$ möglichen Rangfolgen |
+| $c$, $e_i$ | Zählvektor (wie viele Wähler welche Rangfolge haben) und der Vektor mit einer Eins an der Stelle $i$ |
+| $t$, $y$ | erster Platz des Wählers bei ehrlicher Angabe und der stattdessen genannte Kandidat |
+| $W$, $P$ | ehrlicher Sieger und Zahl der ersten Plätze eines Kandidaten |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/taktisch-abstimmen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Profil.** $n$ Wähler, $m$ Kandidaten; $R_v$ ist die wahre strikte Rangfolge von Wähler $v$, $f$ die Regel (ein Sieger, Gleichstand per festem Los). Wähler $v$ **kann manipulieren**, wenn es eine Rangfolge $R'$ gibt, sodass
