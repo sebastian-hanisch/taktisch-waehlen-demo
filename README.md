@@ -1,7 +1,6 @@
 # Taktisch wählen: wer kann eine Wahl allein zu seinen Gunsten drehen? – Streamlit-Demo
 
-<!-- TODO nach dem Deploy: direkt hierher den Live-Link setzen (Leerzeile davor und danach):
-**[→ Demo live ausprobieren](https://sebastianhanisch-taktisch-waehlen-demo.streamlit.app/)** -->
+**[→ Demo live ausprobieren](https://sebastianhanisch-taktisch-waehlen-demo.streamlit.app/)**
 
 Stück der Linie **Abstimmen und Fair Teilen** (Konzepte-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“), Nachfolger von [wahlregeln-demo](https://github.com/sebastian-hanisch/wahlregeln-demo) (vier Regeln auf denselben Profilen). Dort wählt jeder Wähler ehrlich;
 hier fragt die Demo: **Kann ein einzelner Wähler durch eine falsche Rangfolge ein besseres Ergebnis erzwingen, wie oft, und wie viel hängt dabei am Gleichstand?** Geprüft werden **Mehrheitswahl, Borda, Copeland und Sofortstichwahl**, dazu die **Diktatur** als Gegenprobe (der Satz von Gibbard und Satterthwaite sagt, dass bei mindestens drei möglichen Siegern und unbeschränkten Präferenzen nur eine Diktatur nicht manipulierbar ist).
